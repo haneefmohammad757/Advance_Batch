@@ -14,7 +14,7 @@ else:
         if ch in d:
             d[ch]-=1
         else:
-            d[ch]=0
+            d[ch]=1
     for k in d:
         if d[k]!=0:
             print("Not anagram")
