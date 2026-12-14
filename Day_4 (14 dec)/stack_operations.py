@@ -1,3 +1,6 @@
+from import index
+
+
 def push(stack,ele,size):
     if len(stack) < size:
         stack.append(ele)
@@ -24,8 +27,9 @@ def remove(stack,ele):
     if len(stack) == 0:
         print("Stack is empty")
     else:
-        if ele in stack:
-            stack.remove(ele)
+        i = index(stack, ele)
+        if i != -1:
+            stack.pop(i)
             print(stack)
         else:
             print("Element not found in stack")
@@ -33,7 +37,7 @@ def display(stack):
     if len(stack) == 0:
         print("Stack is empty")
     else:
-        print(stack[::-1])            
+        print(stack[::-1])
 stack = []
 while True:
     print("1. Push")
