@@ -1,6 +1,3 @@
-from operator import index
-
-
 def push(stack,ele,size):
     if len(stack) < size:
         stack.append(ele)
@@ -27,7 +24,7 @@ def remove(stack,ele):
     if len(stack) == 0:
         print("Stack is empty")
     else:
-        i = index(stack, ele)
+        i = stack.index(ele)
         if i != -1:
             stack.pop(i)
             print(stack)

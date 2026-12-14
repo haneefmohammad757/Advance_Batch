@@ -1,7 +1,6 @@
 def enqueue(queue, ele):
     queue.append(ele)
 
-
 def dequeue(queue):
     if len(queue) == 0:
         print("Queue is empty")
@@ -12,16 +11,16 @@ def dequeue(queue):
 def remove(queue, ele):
     if len(queue) == 0:
         print("Queue is empty")
-        return
-
-    try:
-        index = queue.index(ele)
-    except ValueError:
-        print("Element not found in queue")
-        return
-
-    print("Removed:", queue.pop(index))
-    print(queue)
+    else:
+        i = queue.index(ele)
+        if i != -1:
+            for i in range(i - 1,-1,-1):
+                queue[i + 1] = queue[i]
+            queue[0] = ele
+            print("Removed:",queue.pop(i))
+            print(queue)
+        else:
+            print("Element not found in queue")
 def rear(queue):
     if len(queue) == 0:
         print("Queue is empty")
@@ -54,8 +53,8 @@ while True:
         s = int(input("Enter Element to remove:"))
         remove(queue,s)
     elif choice == 5:
-        rear(queue)
-    elif choice == 6:
         front(queue)
+    elif choice == 6:
+        rear(queue)
     elif choice == 7:
-        break    
+        break
