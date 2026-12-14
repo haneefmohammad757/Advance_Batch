@@ -1,4 +1,4 @@
-from import index
+from operator import index
 
 
 def push(stack,ele,size):
